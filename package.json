@@ -1,0 +1,12 @@
+{
+  "name": "the-23-experience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Invitacion de cumpleaños 23 - THE 23 EXPERIENCE",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "_nota": "Lista de invitados. Cada invitado tiene id unico, name y exactamente 3 preguntas. 'femenino': true cambia 'el verdadero' por 'la verdadera'. correctAnswer tiene que ser igual (sin importar mayusculas/acentos) a una de las options.",
+  "guests": [
+    {
+      "id": "1",
+      "name": "Nicolás",
+      "questions": [
+        {
+          "question": "Top 1 formas de sucidarse",
+          "options": ["Subir a un juego y cortarse con el borde", "Tirarte de un edificio", "Pelearle a un mono con navaja"],
+          "correctAnswer": "Subir a un juego y cortarse con el borde"
+        },
+        {
+          "question": "¿Que no puede faltar en una juntada nuestra?",
+          "options": ["La play", "Falopa", "Fernet"],
+          "correctAnswer": "Fernet"
+        },
+        {
+          "question": "Solo cagaria a palos a Fran si...",
+          "options": ["Me roba el DNI y sale corriendo", "Me mata en minecraft hardcore", "Bardea al Destiny"],
+          "correctAnswer": "Me roba el DNI y sale corriendo"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Dylan",
+      "questions": [
+        {
+          "question": "Si llevo a Fran en la moto tengo que preocurarme de que...",
+          "options": ["Ponga bien el pie", "Se ponga el casco", "No me toque la chota"],
+          "correctAnswer": "Ponga bien el pie"
+        },
+        {
+          "question": "Si juego con Fran algo tengo que saber que...",
+          "options": ["No va a saber prender la PC", "La va a romper", "Va a morir primero"],
+          "correctAnswer": "Va a morir primero"
+        },
+        {
+          "question": "¿Desde que año del colegio conoces a Fran?",
+          "options": ["1ero", "2do", "3ero"],
+          "correctAnswer": "3ero"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "Ramiro",
+      "questions": [
+        {
+          "question": "¿Alguna vez dormiste MUY profundo?",
+          "options": ["Si, en 4to", "Si, despues de salir de joda", "Si, despues de cojer"],
+          "correctAnswer": "Si, en 4to"
+        },
+        {
+          "question": "¿Trava lindo o mina fea?",
+          "options": ["Trava lindo", "Mina fea", "Gaby"],
+          "correctAnswer": "Gaby"
+        },
+        {
+          "question": "Si Fran es mi copiloto tengo que asegurar que...",
+          "options": ["Ponga bien la direccion", "No vomite", "No se confunda de palanca"],
+          "correctAnswer": "Ponga bien la direccion"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "Bautista",
+      "questions": [
+        {
+          "question": "¿Como te tiene agendado Fran?",
+          "options": ["Bau", "Lelu", "Gordo"],
+          "correctAnswer": "Lelu"
+        },
+        {
+          "question": "¿Animal favorito de Fran?",
+          "options": ["Tigre", "Leon", "Lobo"],
+          "correctAnswer": "Lobo"
+        },
+        {
+          "question": "¿En la vida de Fran viene Independiente y...?",
+          "options": ["Duki", "La familia", "La falopa"],
+          "correctAnswer": "La familia"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "Sofia",
+      "questions": [
+        {
+          "question": "¿Cual fue el apodo que elegiste para Fran?",
+          "options": ["Pancho", "Francho", "Franchota"],
+          "correctAnswer": "Francho"
+        },
+        {
+          "question": "¿Que lugar era el favorito de Fran y vos?",
+          "options": ["Sillon de Falabella", "Puerto madero", "Ir a pintar"],
+          "correctAnswer": "Sillon de Falabella"
+        },
+        {
+          "question": "Fran te puso un apodo y te tiene agengada asi: ",
+          "options": ["Meju", "Sirenita", "Psicoloca"],
+          "correctAnswer": "Sirenita"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "Ingrid",
+      "questions": [
+        {
+          "question": "¿Si Fran se va a peinar, que haces vos?",
+          "options": ["Dejo que se peine", "Le digo que se peine despues", "Apago la luz"],
+          "correctAnswer": "Apago la luz"
+        },
+        {
+          "question": "¿Cual es el plan favorito de ambos?",
+          "options": ["Salir de joda", "Ir a merendar al parque", "Tomar helado"],
+          "correctAnswer": "Ir a merendar al parque"
+        },
+        {
+          "question": "¿Que letra NO se puede nombrar?",
+          "options": ["I", "M", "R"],
+          "correctAnswer": "M"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "Maite",
+      "questions": [
+        {
+          "question": "¿Desde que año del colegio conoces a Fran?",
+          "options": ["1ero", "2do", "3ero"],
+          "correctAnswer": "1ero"
+        },
+        {
+          "question": "¿Como Roma Fran es hincha de...?",
+          "options": ["Arsenal", "Lanus", "Independiente"],
+          "correctAnswer": "Independiente"
+        },
+        {
+          "question": "Juntos no hay mejor plan que...",
+          "options": ["Un vinito", "Unos mates", "Un Fernet"],
+          "correctAnswer": "Un vinito"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "Thiago",
+      "questions": [
+        {
+          "question": "¿Desde que año del colegio conoces a Fran?",
+          "options": ["1ero", "2do", "3ero"],
+          "correctAnswer": "1ero"
+        },
+        {
+          "question": "Cosas que NO hay que hacer despues de escabiar...",
+          "options": ["Charlar sobre la vida", "Jugar al truco", "Ir a girar a la plaza"],
+          "correctAnswer": "Ir a girar a la plaza"
+        },
+        {
+          "question": "Es mejor salir de joda o...",
+          "options": ["Robar una plata y abrir cuartos ajenos", "Comerse un trava", "Tomar falopa del culo de un enano"],
+          "correctAnswer": "Robar una planta y abrir cuartos ajenos"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "Mora",
+      "questions": [
+        {
+          "question": "A Fran no le gusta...",
+          "options": ["La pizza", "El huevo", "Empanadas"],
+          "correctAnswer": "El huevo"
+        },
+        {
+          "question": "Si hay escabio Fran toma...",
+          "options": ["Fernet", "Vino", "Gin tonic"],
+          "correctAnswer": "Fernet"
+        },
+        {
+          "question": "Si te invito a salir otra vez me decis que...",
+          "options": ["Si", "mmm no", "Dejame pensarlo"],
+          "correctAnswer": "Si"
+        }
+      ]
+    }
+  ]
+}

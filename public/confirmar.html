@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Confirmar asistencia — La Experiencia 23</title>
+    <link rel="icon" href="assets/23.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Big+Shoulders+Display:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/comun.css">
+    <link rel="stylesheet" href="css/confirmar.css">
+</head>
+
+<body>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <radialGradient id="gradPelota" cx="35%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#ff9d57" />
+                <stop offset=".55" stop-color="#ee6716" />
+                <stop offset="1" stop-color="#8f3405" />
+            </radialGradient>
+        </defs>
+        <symbol id="pelota" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="48" fill="url(#gradPelota)" />
+            <g fill="none" stroke="#1b0c03" stroke-width="2.8" stroke-linecap="round">
+                <circle cx="50" cy="50" r="47" />
+                <path d="M50 3v94M3 50h94" />
+                <path d="M18 13c15 13 15 61 0 74" />
+                <path d="M82 13c-15 13 -15 61 0 74" />
+            </g>
+        </symbol>
+    </svg>
+
+    <div class="fondo-cancha" aria-hidden="true">
+        <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="10" y="10" width="380" height="780" />
+                <line x1="10" y1="400" x2="390" y2="400" />
+                <circle cx="200" cy="400" r="60" />
+                <rect x="140" y="10" width="120" height="190" />
+                <circle cx="200" cy="200" r="60" />
+                <path d="M40 10v90a160 160 0 0 0 320 0v-90" />
+                <rect x="140" y="600" width="120" height="190" />
+                <path d="M40 790v-90a160 160 0 0 1 320 0v90" />
+            </g>
+        </svg>
+    </div>
+
+    <main class="confirmar">
+
+        <section class="sin-acceso" id="sinAcceso" hidden>
+            <h1>Primero acreditate</h1>
+            <p>Para confirmar tu asistencia tenés que entrar por la invitación y responder tus 3 preguntas.</p>
+            <a class="btn btn-principal" href="index.html"><span>Ir a la acreditación</span></a>
+        </section>
+
+        <div id="zonaConfirmar">
+            <header class="cabecera">
+                <p class="cabecera-para">Confirmación de <strong id="nombreConfirmar">—</strong></p>
+                <h1>Confirmar asistencia</h1>
+            </header>
+
+            <section class="juego" id="juego" aria-labelledby="tJuego">
+                <h2 id="tJuego">Encestá para confirmar</h2>
+                <p class="juego-regla">Tocá <strong>Tirar</strong> cuando la barra esté en la zona dorada. Si entra, tu lugar queda confirmado. Podés intentar las veces que quieras.</p>
+
+                <div class="escena" id="escena">
+                    <svg viewBox="0 0 400 300" class="escena-svg" role="img" aria-label="Aro de básquet y pelota">
+                        <rect x="0" y="272" width="400" height="28" fill="#2a1a0c" />
+                        <rect x="0" y="272" width="400" height="3" fill="#ff6b1a" />
+                        <rect x="338" y="30" width="8" height="110" fill="#d9dbe0" />
+                        <rect x="346" y="70" width="54" height="10" fill="#55575e" />
+                        <ellipse cx="300" cy="110" rx="32" ry="7" fill="none" stroke="#b53d0b" stroke-width="4" />
+                        <g class="j-x">
+                            <g class="j-y">
+                                <g class="j-gira">
+                                    <use href="#pelota" x="26" y="246" width="28" height="28" />
+                                </g>
+                            </g>
+                        </g>
+                        <g class="j-red">
+                            <path d="M270 112 L278 150 L322 150 L330 112" fill="none" stroke="#f2f2f2" stroke-width="2" />
+                            <path d="M278 112 L286 150 M290 113 L294 150 M300 114 L300 150 M310 113 L306 150 M322 112 L314 150" fill="none" stroke="#f2f2f2" stroke-width="1.5" />
+                            <path d="M272 124 Q300 132 328 124 M275 137 Q300 144 325 137" fill="none" stroke="#f2f2f2" stroke-width="1.5" />
+                        </g>
+                        <g class="j-aro">
+                            <path d="M268 110 A32 7 0 0 0 332 110" fill="none" stroke="#ff6b1a" stroke-width="4" />
+                            <line x1="332" y1="110" x2="338" y2="110" stroke="#ff6b1a" stroke-width="4" />
+                        </g>
+                    </svg>
+                    <p class="escena-texto" id="escenaTexto" aria-hidden="true"></p>
+                </div>
+
+                <div class="medidor" id="medidor" aria-hidden="true">
+                    <div class="medidor-zona" id="medidorZona"></div>
+                    <div class="medidor-marca" id="medidorMarca"></div>
+                </div>
+
+                <p class="juego-mensaje" id="juegoMensaje" role="status">Prepará el tiro.</p>
+
+                <button id="btnTirar" type="button" class="btn btn-principal">
+                    <span>Tirar</span>
+                </button>
+            </section>
+
+            <section class="confirmado" id="confirmado" hidden aria-live="polite">
+                <p id="mensajeRockero" class="mensaje-rockero"></p>
+
+                <div class="entrada">
+                    <div class="entrada-talon"><span>Confirmado</span></div>
+                    <div class="entrada-cuerpo">
+                        <span class="entrada-tipo">Entrada al cumple</span>
+                        <span class="entrada-nombre" id="entradaNombre">—</span>
+                        <span class="entrada-dato">Sáb 19.12.2026, 19:00 hs</span>
+                        <span class="entrada-dato">Ricardo Gutiérrez 1951, Crucecita</span>
+                    </div>
+                    <div class="entrada-numero" aria-hidden="true">23</div>
+                </div>
+            </section>
+
+            <button id="backBtn" type="button" class="btn-volver">Volver a la invitación</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/confirmar.js"></script>
+</body>
+
+</html>

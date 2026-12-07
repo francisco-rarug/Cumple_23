@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>La Experiencia 23 — Cumpleaños de Fran</title>
+    <meta name="description" content="Invitación privada. 19 de diciembre de 2026.">
+    <meta property="og:title" content="LA EXPERIENCIA 23 — El cumple de Fran">
+    <meta property="og:description" content="Invitación privada. Acreditate para entrar a la cancha.">
+    <link rel="icon" href="assets/23.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Big+Shoulders+Display:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/comun.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="modo-acceso">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <radialGradient id="gradPelota" cx="35%" cy="30%" r="75%">
+                <stop offset="0" stop-color="#ff9d57" />
+                <stop offset=".55" stop-color="#ee6716" />
+                <stop offset="1" stop-color="#8f3405" />
+            </radialGradient>
+        </defs>
+        <symbol id="pelota" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="48" fill="url(#gradPelota)" />
+            <g fill="none" stroke="#1b0c03" stroke-width="2.8" stroke-linecap="round">
+                <circle cx="50" cy="50" r="47" />
+                <path d="M50 3v94M3 50h94" />
+                <path d="M18 13c15 13 15 61 0 74" />
+                <path d="M82 13c-15 13 -15 61 0 74" />
+            </g>
+        </symbol>
+    </svg>
+
+    <div class="fondo-cancha" aria-hidden="true">
+        <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="10" y="10" width="380" height="780" />
+                <line x1="10" y1="400" x2="390" y2="400" />
+                <circle cx="200" cy="400" r="60" />
+                <circle cx="200" cy="400" r="20" />
+                <rect x="140" y="10" width="120" height="190" />
+                <circle cx="200" cy="200" r="60" />
+                <path d="M40 10v90a160 160 0 0 0 320 0v-90" />
+                <rect x="140" y="600" width="120" height="190" />
+                <circle cx="200" cy="600" r="60" />
+                <path d="M40 790v-90a160 160 0 0 1 320 0v90" />
+            </g>
+        </svg>
+    </div>
+
+    <div class="luces" aria-hidden="true">
+        <span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span><span class="luz"></span>
+    </div>
+
+    <button id="btnSonido" class="btn-sonido" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+            <path class="onda" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="btn-sonido-texto">Sin sonido</span>
+    </button>
+
+    <div class="barrido" id="barrido" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <b class="barrido-logo">23</b>
+    </div>
+
+    <div class="cine" id="cine" aria-hidden="true">
+        <span class="cine-arriba"></span>
+        <span class="cine-abajo"></span>
+        <b class="cine-texto">¡A la cancha!</b>
+    </div>
+
+    <div class="destello" id="destello" aria-hidden="true"></div>
+
+    <div class="escena-acceso" id="escenaAcceso">
+
+        <div class="piso" aria-hidden="true">
+            <div class="piso-plano"><div class="piso-madera"></div></div>
+            <div class="intro-pelota">
+                <div class="ip-x">
+                    <div class="ip-sombra"></div>
+                    <div class="ip-y">
+                        <svg class="ip-gira" viewBox="0 0 100 100"><use href="#pelota" /></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="pantalla activa" id="pantallaIntro" aria-labelledby="tituloIntro">
+            <h1 class="titulo-intro" id="tituloIntro">
+                <span class="ti-linea ti-1">Bienvenido a</span>
+                <span class="ti-linea ti-2">La experiencia</span>
+                <span class="ti-linea ti-3 n23">23</span>
+            </h1>
+
+            <p class="subtitulo intro-anim">Antes de entrar a la cancha, necesitamos saber quién sos.</p>
+
+            <form id="formAcceso" class="form-acceso intro-anim" autocomplete="off" novalidate>
+                <label for="inputNombre" class="form-label">Seleccioná tu nombre para comprobar si estás en la lista de invitados.</label>
+
+                <div class="campo" id="campoNombre">
+                    <input id="inputNombre" name="nombre" type="text" placeholder="Escribí tu nombre" maxlength="40"
+                        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="listaNombres"
+                        autocapitalize="words" spellcheck="false" enterkeyhint="go">
+                    <span class="campo-ok" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" /></svg>
+                    </span>
+                    <ul id="listaNombres" class="lista-nombres" role="listbox" hidden></ul>
+                </div>
+
+                <button type="submit" class="btn btn-principal" id="btnEntrar">
+                    <span>Entrar a la cancha</span>
+                </button>
+
+                <p id="mensajeAcceso" class="mensaje-acceso" role="alert"></p>
+            </form>
+        </section>
+
+        <section class="pantalla" id="pantallaVerificando" aria-live="polite">
+            <div class="jumbotron">
+                <p class="jumbotron-etiqueta">Revisando la lista</p>
+                <p class="jumbotron-nombre" id="verificandoNombre">—</p>
+                <div class="escaner"><span></span></div>
+                <div class="pique-loader" aria-hidden="true">
+                    <svg viewBox="0 0 100 100"><use href="#pelota" /></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="pantalla" id="pantallaQuiz" aria-labelledby="quizTitulo">
+            <div class="marcador">
+                <div class="marcador-celda">
+                    <span class="marcador-etiqueta">Jugador</span>
+                    <span class="marcador-valor marcador-nombre" id="quizJugador">—</span>
+                </div>
+                <div class="marcador-celda">
+                    <span class="marcador-etiqueta">Pregunta</span>
+                    <span class="marcador-valor led"><span id="quizNumero">1</span>/<span id="quizTotal">3</span></span>
+                </div>
+                <div class="marcador-celda">
+                    <span class="marcador-etiqueta">Aciertos</span>
+                    <span class="marcador-valor led" id="quizAciertos">0</span>
+                </div>
+            </div>
+            <div class="progreso" id="progreso" aria-hidden="true"></div>
+
+            <div class="quiz-cabecera">
+                <h2 id="quizTitulo">¿Realmente sos vos?</h2>
+                <p id="quizDescripcion"></p>
+            </div>
+
+            <div class="tarjeta-pregunta" id="tarjetaPregunta">
+                <p class="pregunta-num" id="preguntaNum">Pregunta 1</p>
+                <h3 class="pregunta-texto" id="preguntaTexto"></h3>
+                <div class="opciones" id="opciones"></div>
+                <p class="feedback" id="feedback" role="status"></p>
+                <div class="tiro-quiz" id="tiroQuiz" aria-hidden="true">
+                    <svg viewBox="0 0 400 300" class="tiro-svg">
+                        <rect x="338" y="30" width="8" height="110" fill="#d9dbe0" />
+                        <rect x="346" y="70" width="54" height="10" fill="#55575e" />
+                        <ellipse cx="300" cy="110" rx="32" ry="7" fill="none" stroke="#b53d0b" stroke-width="4" />
+                        <g class="q-x">
+                            <g class="q-y">
+                                <g class="q-gira">
+                                    <use href="#pelota" x="26" y="246" width="28" height="28" />
+                                </g>
+                            </g>
+                        </g>
+                        <g class="q-red">
+                            <path d="M270 112 L278 150 L322 150 L330 112" fill="none" stroke="#f2f2f2" stroke-width="2" />
+                            <path d="M278 112 L286 150 M290 113 L294 150 M300 114 L300 150 M310 113 L306 150 M322 112 L314 150" fill="none" stroke="#f2f2f2" stroke-width="1.5" />
+                            <path d="M272 124 Q300 132 328 124 M275 137 Q300 144 325 137" fill="none" stroke="#f2f2f2" stroke-width="1.5" />
+                        </g>
+                        <g class="q-aro">
+                            <path d="M268 110 A32 7 0 0 0 332 110" fill="none" stroke="#ff6b1a" stroke-width="4" />
+                            <line x1="332" y1="110" x2="338" y2="110" stroke="#ff6b1a" stroke-width="4" />
+                        </g>
+                    </svg>
+                    <p class="tiro-texto" id="tiroTexto"></p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="pantalla" id="pantallaUnlocked" aria-labelledby="tituloUnlocked">
+            <div class="escena-aro" aria-hidden="true">
+                <svg viewBox="0 0 400 300" class="aro-svg">
+                    <rect x="338" y="30" width="8" height="110" fill="#d9dbe0" />
+                    <rect x="346" y="70" width="54" height="10" fill="#55575e" />
+                    <ellipse cx="300" cy="110" rx="32" ry="7" fill="none" stroke="#b53d0b" stroke-width="4" />
+                    <g class="tiro-x">
+                        <g class="tiro-y">
+                            <g class="tiro-gira">
+                                <use href="#pelota" x="26" y="246" width="28" height="28" />
+                            </g>
+                        </g>
+                    </g>
+                    <g class="red">
+                        <path d="M270 112 L278 150 L322 150 L330 112" fill="none" stroke="#f2f2f2" stroke-width="2" />
+                        <path d="M278 112 L286 150 M290 113 L294 150 M300 114 L300 150 M310 113 L306 150 M322 112 L314 150" fill="none" stroke="#f2f2f2" stroke-width="1.5" />
+                        <path d="M272 124 Q300 132 328 124 M275 137 Q300 144 325 137" fill="none" stroke="#f2f2f2" stroke-width="1.5" />
+                    </g>
+                    <path d="M268 110 A32 7 0 0 0 332 110" fill="none" stroke="#ff6b1a" stroke-width="4" />
+                    <line x1="332" y1="110" x2="338" y2="110" stroke="#ff6b1a" stroke-width="4" />
+                </svg>
+            </div>
+
+            <div class="marcador-23">
+                <span class="marcador-etiqueta">Local</span>
+                <span class="led led-grande" id="marcador23">00</span>
+            </div>
+
+            <h2 class="titulo-unlocked" id="tituloUnlocked">¡Estás en la lista!</h2>
+            <p class="texto-unlocked">Bienvenido a la cancha. Tu acceso al cumple está confirmado.</p>
+
+            <div class="pase" id="pase">
+                <div class="pase-talon"><span>Acceso total</span></div>
+                <div class="pase-cuerpo">
+                    <span class="pase-tipo">Pase al cumple</span>
+                    <span class="pase-nombre" id="paseNombre">—</span>
+                    <span class="pase-dato">19.12.2026 — 19:00 hs</span>
+                </div>
+                <div class="pase-numero">23</div>
+            </div>
+
+            <button type="button" class="btn btn-principal" id="btnVerInvitacion">
+                <span>Ver la invitación</span>
+            </button>
+        </section>
+    </div>
+
+    <main class="invitacion" id="invitacion" hidden>
+
+        <div class="banderines" aria-label="Feliz cumple">
+            <svg class="banderines-hilo" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 2 Q50 40 100 2" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" />
+            </svg>
+            <ul aria-hidden="true">
+                <li style="--y:5px; --r:-9deg">F</li>
+                <li style="--y:10px; --r:-7deg">E</li>
+                <li style="--y:14.5px; --r:-5deg">L</li>
+                <li style="--y:17.5px; --r:-3deg">I</li>
+                <li style="--y:20px; --r:-1.5deg">Z</li>
+                <li style="--y:21px; --r:-0.5deg" class="bandera-23">23</li>
+                <li style="--y:21px; --r:0.5deg">C</li>
+                <li style="--y:20px; --r:1.5deg">U</li>
+                <li style="--y:17.5px; --r:3deg">M</li>
+                <li style="--y:14.5px; --r:5deg">P</li>
+                <li style="--y:10px; --r:7deg">L</li>
+                <li style="--y:5px; --r:9deg">E</li>
+            </ul>
+        </div>
+
+        <header class="hero">
+            <svg class="camiseta" viewBox="0 0 300 360" role="img" aria-label="Camiseta de Fran con el número 23">
+                <path class="camiseta-cuerpo"
+                    d="M62 14 L108 14 C114 62 186 62 192 14 L238 14 C242 64 262 92 290 104 L290 352 L10 352 L10 104 C38 92 58 64 62 14 Z" />
+                <path class="camiseta-vivo" d="M108 14 C114 62 186 62 192 14" />
+                <path class="camiseta-vivo" d="M238 14 C242 64 262 92 290 104" />
+                <path class="camiseta-vivo" d="M62 14 C58 64 38 92 10 104" />
+                <text x="150" y="120" class="camiseta-nombre">FRAN</text>
+                <text x="150" y="300" class="camiseta-numero">23</text>
+            </svg>
+
+            <div class="hero-texto">
+                <p class="hero-para">Invitación para <strong id="invNombre">vos</strong></p>
+                <h1 class="hero-titulo">Se festeja el<br><span class="hero-fecha">19.12.2026</span></h1>
+                <p class="lead">23 como Jordan</p>
+                <p class="hero-bajada">Cumplo 23 y te quiero en mi equipo.</p>
+
+                <dl class="stats">
+                    <div><dt>Edad</dt><dd>23</dd></div>
+                    <div><dt>Hora</dt><dd>19:00</dd></div>
+                    <div><dt>Cancha</dt><dd>Crucecita</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <section class="bloque reveal" aria-labelledby="tUbicacion">
+            <div class="bloque-cabecera">
+                <svg class="bloque-icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <h2 id="tUbicacion">Ubicación</h2>
+            </div>
+            <p class="bloque-principal">Ricardo Gutiérrez 1951</p>
+            <p class="bloque-secundario">Crucecita, Provincia de Buenos Aires</p>
+
+            <div class="details collapsed">
+                <iframe data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3281.5140038707486!2d-58.35066942350094!3d-34.66697466084293!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a3336ab03ebae5%3A0x66d972c1a1a93637!2sRicardo%20Guti%C3%A9rrez%201951%2C%20B1873AEO%20Crucecita%2C%20Provincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1758320191142!5m2!1ses!2sar"
+                    title="Mapa de Ricardo Gutiérrez 1951" width="100%" height="300" allowfullscreen=""
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="bloque-acciones">
+                <button class="toggle-btn" type="button" aria-expanded="false" data-abrir="Ver mapa" data-cerrar="Ocultar mapa">Ver mapa</button>
+                <a class="link-accion" target="_blank" rel="noopener"
+                    href="https://www.google.com/maps/search/?api=1&query=Ricardo%20Guti%C3%A9rrez%201951%2C%20Crucecita%2C%20Buenos%20Aires">Abrir en Google Maps</a>
+            </div>
+        </section>
+
+        <section class="bloque reveal" aria-labelledby="tFecha">
+            <div class="bloque-cabecera">
+                <svg class="bloque-icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                </svg>
+                <h2 id="tFecha">Día y hora</h2>
+            </div>
+            <p class="bloque-principal">Sábado 19 de diciembre, 19:00 hs</p>
+            <p class="bloque-secundario">El cumple empieza puntual.</p>
+
+            <div class="countdown" id="countdown" aria-live="off">
+                <div class="seg"><span class="led num" id="days">00</span><span class="lbl">Días</span></div>
+                <div class="seg"><span class="led num" id="hours">00</span><span class="lbl">Horas</span></div>
+                <div class="seg"><span class="led num" id="minutes">00</span><span class="lbl">Min</span></div>
+                <div class="seg"><span class="led num" id="seconds">00</span><span class="lbl">Seg</span></div>
+            </div>
+            <p class="game-time" id="gameTime" hidden>Es hoy. Nos vemos en la cancha.</p>
+
+            <div class="bloque-acciones">
+                <a class="link-accion" target="_blank" rel="noopener"
+                    href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=La%20Experiencia%2023%20-%20Cumple%20de%20Fran&dates=20261219T220000Z/20261220T040000Z&location=Ricardo%20Guti%C3%A9rrez%201951%2C%20Crucecita">Agendar en Google Calendar</a>
+            </div>
+        </section>
+
+        <section class="bloque bloque-torta" aria-labelledby="tTorta">
+            <div class="bloque-cabecera">
+                <svg class="bloque-icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 21h16M5 21v-8h14v8M5 17c2.3 1.3 4.7 1.3 7 0s4.7-1.3 7 0M12 13V9"></path>
+                    <path d="M12 6.5c-1 0-1.6-.7-1.6-1.5S12 2.5 12 2.5s1.6 1.7 1.6 2.5-.6 1.5-1.6 1.5z"></path>
+                </svg>
+                <h2 id="tTorta">Pedí un deseo</h2>
+            </div>
+            <p class="bloque-secundario">Las velas ya están prendidas. Soplalas por Fran.</p>
+
+            <svg class="torta" id="torta" viewBox="0 0 300 250" role="img" aria-label="Torta de cumpleaños con velas del 2 y el 3">
+                <defs>
+                    <radialGradient id="gradLlama" cx="50%" cy="70%" r="60%">
+                        <stop offset="0" stop-color="#ffffff" />
+                        <stop offset=".35" stop-color="#ffe27a" />
+                        <stop offset="1" stop-color="#ff6b1a" />
+                    </radialGradient>
+                </defs>
+                <circle class="torta-brillo" cx="150" cy="60" r="70" />
+                <ellipse cx="150" cy="236" rx="132" ry="10" fill="#2a2c31" />
+                <rect x="40" y="148" width="220" height="86" fill="#c4560f" />
+                <g fill="none" stroke="#1b0c03" stroke-width="3">
+                    <path d="M40 192 H260" />
+                    <path d="M150 158 V234" />
+                    <path d="M92 158 Q78 196 92 234" />
+                    <path d="M208 158 Q222 196 208 234" />
+                </g>
+                <rect x="40" y="148" width="220" height="12" fill="#ffc21a" />
+                <g fill="#ffc21a">
+                    <rect x="52" y="154" width="9" height="20" rx="4.5" />
+                    <rect x="84" y="154" width="9" height="13" rx="4.5" />
+                    <rect x="118" y="154" width="9" height="24" rx="4.5" />
+                    <rect x="170" y="154" width="9" height="15" rx="4.5" />
+                    <rect x="204" y="154" width="9" height="22" rx="4.5" />
+                    <rect x="236" y="154" width="9" height="12" rx="4.5" />
+                </g>
+                <rect x="78" y="100" width="144" height="50" fill="#141518" />
+                <text x="150" y="138" class="torta-texto">FRAN</text>
+                <rect x="78" y="100" width="144" height="9" fill="#ffc21a" />
+                <g fill="#ffc21a">
+                    <rect x="90" y="104" width="8" height="15" rx="4" />
+                    <rect x="146" y="104" width="8" height="11" rx="4" />
+                    <rect x="200" y="104" width="8" height="17" rx="4" />
+                </g>
+                <text x="124" y="100" class="torta-vela">2</text>
+                <text x="176" y="100" class="torta-vela">3</text>
+                <line x1="124" y1="58" x2="124" y2="50" stroke="#222" stroke-width="2" />
+                <line x1="176" y1="58" x2="176" y2="50" stroke="#222" stroke-width="2" />
+                <path class="llama" d="M124 30 C132 40 131 50 124 50 C117 50 116 40 124 30 Z" fill="url(#gradLlama)" />
+                <path class="llama" d="M176 30 C184 40 183 50 176 50 C169 50 168 40 176 30 Z" fill="url(#gradLlama)" />
+                <g class="humo" fill="none" stroke="#9ea2aa" stroke-width="2" stroke-linecap="round">
+                    <path d="M124 48 q-6 -8 0 -16 q6 -8 0 -16" />
+                    <path d="M176 48 q6 -8 0 -16 q-6 -8 0 -16" />
+                </g>
+            </svg>
+
+            <p class="mensaje-torta" id="mensajeTorta" role="status"></p>
+            <p class="nota-torta" id="notaTorta"></p>
+
+            <div class="bloque-acciones">
+                <button type="button" class="btn btn-principal" id="btnSoplar">
+                    <span id="btnSoplarTexto">Soplar las velas</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="bloque bloque-confirmar reveal" aria-labelledby="tConfirmar">
+            <div class="bloque-cabecera">
+                <svg class="bloque-icono" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                <h2 id="tConfirmar">Confirmar asistencia</h2>
+            </div>
+            <p class="bloque-principal">Tu presencia es lo más importante.</p>
+            <p class="bloque-secundario" id="textoConfirmar">Encestá un tiro y tu lugar queda confirmado.</p>
+
+            <div class="bloque-acciones">
+                <button id="btnIrConfirmar" type="button" class="btn btn-principal">
+                    <span id="btnIrConfirmarTexto">Confirmar asistencia</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
