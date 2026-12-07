@@ -4,10 +4,10 @@ function leerStorage(clave) {
   try { return localStorage.getItem(clave); } catch (e) { return null; }
 }
 function guardarStorage(clave, valor) {
-  try { localStorage.setItem(clave, valor); } catch (e) {  }
+  try { localStorage.setItem(clave, valor); } catch (e) { }
 }
 function borrarStorage(clave) {
-  try { localStorage.removeItem(clave); } catch (e) {  }
+  try { localStorage.removeItem(clave); } catch (e) { }
 }
 
 function obtenerAcceso() {
@@ -32,6 +32,32 @@ function contextoAudio() {
   if (ctxAudio.state === 'suspended') ctxAudio.resume();
   return ctxAudio;
 }
+
+let audioDesbloqueado = false;
+function desbloquearAudio() {
+  if (audioDesbloqueado) return;
+  const ctx = contextoAudio();
+  if (!ctx) return;
+  try {
+    const buf = ctx.createBuffer(1, 1, 22050);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    src.start(0);
+  } catch (e) {}
+  try {
+    const mudo = document.createElement('audio');
+    mudo.setAttribute('playsinline', '');
+    mudo.loop = true;
+    mudo.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+    const p = mudo.play();
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+  if (ctx.state === 'running') audioDesbloqueado = true;
+}
+['touchend', 'pointerdown', 'click', 'keydown'].forEach(function (ev) {
+  document.addEventListener(ev, desbloquearAudio, { passive: true });
+});
 
 function ruidoBlanco(ctx, segundos) {
   const buffer = ctx.createBuffer(1, ctx.sampleRate * segundos, ctx.sampleRate);
@@ -117,7 +143,6 @@ function tocarFelizCumple() {
 
   const G = 392, A = 440, B = 494, C = 523, D = 587, E = 659, F = 698, G2 = 784;
   const negra = 0.32;
-  // [frecuencia, duracion en negras]
   const notas = [
     [G, .75], [G, .25], [A, 1], [G, 1], [C, 1], [B, 2],
     [G, .75], [G, .25], [A, 1], [G, 1], [D, 1], [C, 2],

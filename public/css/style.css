@@ -1157,7 +1157,9 @@
   color: var(--oro);
 }
 
-.bloque-confirmar .btn { width: 100%; }
+.bloque-confirmar .btn,
+.bloque-playlist .btn { width: 100%; text-decoration: none; }
+
 
 @media (min-width: 760px) {
   :root { --ancho: 720px; --gutter: 32px; }
@@ -1188,7 +1190,8 @@
   .camiseta { width: 100%; }
 
   .bloque { padding: 28px 30px; }
-  .bloque-confirmar .btn { width: auto; }
+  .bloque-confirmar .btn,
+  .bloque-playlist .btn { width: auto; }
 }
 
 .banderines {
@@ -1384,7 +1387,6 @@
   100% { transform: translateY(15px); }
 }
 
-/* ---- falla: pega en el aro y rebota para afuera ---- */
 .tiro-quiz.fallo .q-x { animation: qFalloX 1.3s linear both; }
 .tiro-quiz.fallo .q-y { animation: qFalloY 1.3s both; }
 .tiro-quiz.fallo .q-gira { animation: qGira 1.3s linear both; }

@@ -16,9 +16,9 @@
           "correctAnswer": "Fernet"
         },
         {
-          "question": "Solo cagaria a palos a Fran si...",
-          "options": ["Me roba el DNI y sale corriendo", "Me mata en minecraft hardcore", "Bardea al Destiny"],
-          "correctAnswer": "Me roba el DNI y sale corriendo"
+          "question": "¿Que es peor para Fran?",
+          "options": ["Que muera un familiar", "Cortar con su novia", "Perder a la batalla naval"],
+          "correctAnswer": "Perder a la batalla naval"
         }
       ]
     },
@@ -28,12 +28,12 @@
       "questions": [
         {
           "question": "Si llevo a Fran en la moto tengo que preocurarme de que...",
-          "options": ["Ponga bien el pie", "Se ponga el casco", "No me toque la chota"],
+          "options": ["Ponga bien el pie", "Se ponga el casco", "No se caiga"],
           "correctAnswer": "Ponga bien el pie"
         },
         {
           "question": "Si juego con Fran algo tengo que saber que...",
-          "options": ["No va a saber prender la PC", "La va a romper", "Va a morir primero"],
+          "options": ["Va a estar chitiado", "La va a romper", "Va a morir primero"],
           "correctAnswer": "Va a morir primero"
         },
         {
@@ -58,8 +58,8 @@
           "correctAnswer": "Gaby"
         },
         {
-          "question": "Si Fran es mi copiloto tengo que asegurar que...",
-          "options": ["Ponga bien la direccion", "No vomite", "No se confunda de palanca"],
+          "question": "Si Fran es mi copiloto tengo que asegurarme que...",
+          "options": ["Ponga bien la direccion", "No vomite", "No me putee"],
           "correctAnswer": "Ponga bien la direccion"
         }
       ]
@@ -69,19 +69,19 @@
       "name": "Bautista",
       "questions": [
         {
-          "question": "¿Como te tiene agendado Fran?",
-          "options": ["Bau", "Lelu", "Gordo"],
-          "correctAnswer": "Lelu"
+          "question": "Que cosa seria considerada una infidelidad...",
+          "options": ["Escuchar un tema del duko solo", "Tomar una monster solo", "Jugar al futbol sin vos"],
+          "correctAnswer": "Escuchar un tema del duko solo"
         },
         {
-          "question": "¿Animal favorito de Fran?",
-          "options": ["Tigre", "Leon", "Lobo"],
-          "correctAnswer": "Lobo"
+          "question": "¿Cual fue el primer show que fuimos juntos?",
+          "options": ["Duki", "Khea", "Ysy"],
+          "correctAnswer": "Ysy"
         },
         {
-          "question": "¿En la vida de Fran viene Independiente y...?",
-          "options": ["Duki", "La familia", "La falopa"],
-          "correctAnswer": "La familia"
+          "question": "El primer partido que fuimos a ver junto a la cancha fue...",
+          "options": ["Argentinos Juniors", "Huracan", "Godoy Cruz"],
+          "correctAnswer": "Godoy Cruz"
         }
       ]
     },
@@ -116,9 +116,9 @@
           "correctAnswer": "Apago la luz"
         },
         {
-          "question": "¿Cual es el plan favorito de ambos?",
-          "options": ["Salir de joda", "Ir a merendar al parque", "Tomar helado"],
-          "correctAnswer": "Ir a merendar al parque"
+          "question": "Si Fran me manda una foto de como esta vestido tengo que...",
+          "options": ["Decirle que esta fachero", "Vestirme igual", "No contestarle"],
+          "correctAnswer": "Vestirme igual"
         },
         {
           "question": "¿Que letra NO se puede nombrar?",
@@ -138,12 +138,12 @@
         },
         {
           "question": "¿Como Roma Fran es hincha de...?",
-          "options": ["Arsenal", "Lanus", "Independiente"],
+          "options": ["Boca", "Riber", "Independiente"],
           "correctAnswer": "Independiente"
         },
         {
-          "question": "Juntos no hay mejor plan que...",
-          "options": ["Un vinito", "Unos mates", "Un Fernet"],
+          "question": "Si venis a la casa de Fran no te puede faltar...",
+          "options": ["Un vinito", "Un Gin", "Un Fernet"],
           "correctAnswer": "Un vinito"
         }
       ]
@@ -171,22 +171,22 @@
     },
     {
       "id": "9",
-      "name": "Mora",
+      "name": "Prueba",
       "questions": [
         {
-          "question": "A Fran no le gusta...",
-          "options": ["La pizza", "El huevo", "Empanadas"],
-          "correctAnswer": "El huevo"
+          "question": "Fran es hincha de...",
+          "options": ["Independiente", "Boca", "Racing"],
+          "correctAnswer": "Independiente"
         },
         {
-          "question": "Si hay escabio Fran toma...",
-          "options": ["Fernet", "Vino", "Gin tonic"],
-          "correctAnswer": "Fernet"
+          "question": "Fran tiene color de ojos...",
+          "options": ["Celestes", "Verdes", "Café"],
+          "correctAnswer": "Verdes"
         },
         {
-          "question": "Si te invito a salir otra vez me decis que...",
-          "options": ["Si", "mmm no", "Dejame pensarlo"],
-          "correctAnswer": "Si"
+          "question": "¿Cuantos hermanos tiene Fran?",
+          "options": ["2", "1", "No tiene"],
+          "correctAnswer": "2"
         }
       ]
     }
